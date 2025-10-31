@@ -40,6 +40,11 @@ fun FormulirPendaftaranScreen(modifier: Modifier = Modifier){
         stringResource(R.string.laki_laki),
         stringResource(R.string.perempuan)
     )
+    val statusOptions = listOf(
+        stringResource(R.string.janda),
+        stringResource(R.string.lajang),
+        stringResource(R.string.duda)
+    )
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -85,6 +90,31 @@ fun FormulirPendaftaranScreen(modifier: Modifier = Modifier){
                 RadioButton(
                     selected = jenisKelamin == option,
                     onClick = { jenisKelamin = option }
+                )
+                Text(option)
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = stringResource(R.string.status_perkawinan),
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.align(Alignment.Start)
+        )
+        statusOptions.forEach { option ->
+            Row(
+                modifier = Modifier
+                    .selectable(
+                        selected = status == option,
+                        onClick = { status = option }
+                    )
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = status == option,
+                    onClick = { status = option }
                 )
                 Text(option)
             }
