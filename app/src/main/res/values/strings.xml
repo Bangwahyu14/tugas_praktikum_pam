@@ -9,5 +9,6 @@
     <string name="janda">Janda</string>
     <string name="lajang">Lajang</string>
     <string name="duda">Duda</string>
-
+    <string name="alamat">Alamat</string>
+    <string name="submit">Submit</string>
 </resources>
