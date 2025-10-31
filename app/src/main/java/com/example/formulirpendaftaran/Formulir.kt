@@ -121,6 +121,16 @@ fun FormulirPendaftaranScreen(modifier: Modifier = Modifier){
         }
 
         Spacer(modifier = Modifier.height(16.dp))
+
+        OutlinedTextField(
+            value = alamat,
+            onValueChange = { alamat = it },
+            label = { Text(stringResource(R.string.alamat)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(0.9f)
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
 
