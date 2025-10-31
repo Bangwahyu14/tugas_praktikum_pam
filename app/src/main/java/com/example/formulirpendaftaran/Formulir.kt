@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun FormulirPendaftaranScreen(modifier: Modifier = Modifier)
@@ -16,3 +17,8 @@ var submittedNama by remember { mutableStateOf("") }
 var submittedAlamat by remember { mutableStateOf("") }
 var submittedJenis by remember { mutableStateOf("") }
 var submittedStatus by remember { mutableStateOf("") }
+
+val genderOptions = listOf(
+    stringResource(R.string.laki_laki),
+    stringResource(R.string.perempuan)
+)
