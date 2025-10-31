@@ -1,13 +1,16 @@
 package com.example.formulirpendaftaran
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,6 +64,31 @@ fun FormulirPendaftaranScreen(modifier: Modifier = Modifier){
             singleLine = true,
             modifier = Modifier.fillMaxWidth(0.9f)
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            text = stringResource(R.string.jenis_kelamin),
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.align(Alignment.Start)
+        )
+        genderOptions.forEach { option ->
+            Row(
+                modifier = Modifier
+                    .selectable(
+                        selected = jenisKelamin == option,
+                        onClick = { jenisKelamin = option }
+                    )
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                RadioButton(
+                    selected = jenisKelamin == option,
+                    onClick = { jenisKelamin = option }
+                )
+                Text(option)
+            }
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
     }
