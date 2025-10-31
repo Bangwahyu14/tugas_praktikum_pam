@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -129,6 +130,21 @@ fun FormulirPendaftaranScreen(modifier: Modifier = Modifier){
             singleLine = true,
             modifier = Modifier.fillMaxWidth(0.9f)
         )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Button(
+            onClick = {
+                submittedNama = nama
+                submittedAlamat = alamat
+                submittedJenis = jenisKelamin
+                submittedStatus = status
+            },
+            enabled = nama.isNotEmpty() && alamat.isNotEmpty() && jenisKelamin.isNotEmpty() && status.isNotEmpty(),
+            modifier = Modifier.fillMaxWidth(0.6f)
+        ) {
+            Text(text = stringResource(R.string.submit))
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
     }
