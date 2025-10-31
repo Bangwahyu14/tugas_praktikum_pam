@@ -11,3 +11,8 @@ var nama by remember { mutableStateOf("") }
 var alamat by remember { mutableStateOf("") }
 var jenisKelamin by remember { mutableStateOf("") }
 var status by remember { mutableStateOf("") }
+
+var submittedNama by remember { mutableStateOf("") }
+var submittedAlamat by remember { mutableStateOf("") }
+var submittedJenis by remember { mutableStateOf("") }
+var submittedStatus by remember { mutableStateOf("") }
